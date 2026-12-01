@@ -2,7 +2,7 @@
 
 **Sinh viên:** Trần Thị Hoài – MSSV 31241027889
 **Môn:** Phát triển ứng dụng TMĐT (UEH)
-**Website triển khai:** `http://<site-name>.somee.com` *(cập nhật URL thật, hoặc ghi rõ lý do nếu chưa triển khai)*
+**Website triển khai:** `http://uehptudw31241027889.somee.com` 
 
 ## 1. Mục tiêu
 Xây dựng website thương mại điện tử cơ bản bán phim: xem danh sách sản phẩm, thêm vào giỏ hàng, thanh toán (checkout) và gửi email xác nhận đơn hàng.
