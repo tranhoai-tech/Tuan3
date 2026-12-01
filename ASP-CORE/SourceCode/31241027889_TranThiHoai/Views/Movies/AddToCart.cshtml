@@ -1,0 +1,43 @@
+@model _31241027889_TranThiHoai.Models.HoaDon
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var hasItems = Model?.ChiTietHoaDons?.Any() == true;
+}
+
+<section class="container checkout-page">
+    <div class="page-intro"><span class="eyebrow">CINEVAULT · YOUR SELECTION</span><h1>Giỏ hàng</h1><p>Những câu chuyện bạn đã chọn đang ở đây.</p></div>
+    @if (!hasItems)
+    {
+        <div class="empty-state cart-empty"><span class="empty-state-icon">🛒</span><h2>Giỏ hàng đang trống</h2><p>Khám phá thư viện và chọn bộ phim yêu thích của bạn.</p><a class="btn btn-accent" asp-action="Index">Khám phá phim</a></div>
+    }
+    else
+    {
+        <div class="cart-layout">
+            <div class="cart-table-wrap table-responsive">
+                <table id="cartTable" class="table cart-table align-middle mb-0">
+                    <thead><tr><th>Sản phẩm</th><th class="text-center">Số lượng</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var line in Model.ChiTietHoaDons)
+                    {
+                        <tr>
+                            <td><div class="cart-product"><img src="@(string.IsNullOrWhiteSpace(line.MovieObj.PicturePath) ? Url.Content("~/images/no-image.jpg") : line.MovieObj.PicturePath)" alt="" /><div><strong>@line.MovieObj.Title</strong><small>@(line.MovieObj.GenreObj?.Name ?? "Phim")</small></div></div></td>
+                            <td class="text-center">@line.SoLuong</td>
+                            <td class="text-end text-nowrap">@line.MovieObj.Price.ToString("N0") đ</td>
+                            <td class="text-end text-nowrap fw-semibold">@((line.SoLuong * line.MovieObj.Price).ToString("N0")) đ</td>
+                            <td class="text-end"><a class="remove-link" asp-action="RemoveFromCart" asp-route-maMovies="@line.MaMovie">Xóa</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <aside class="order-summary">
+                <span class="eyebrow">TÓM TẮT ĐƠN HÀNG</span><h2>Tổng cộng</h2>
+                <div class="summary-line"><span>Số lượng phim</span><strong>@Model.ChiTietHoaDons.Sum(line => line.SoLuong)</strong></div>
+                <div class="summary-line summary-total"><span>Thành tiền</span><strong>@Model.TongTien.ToString("N0") <small>đ</small></strong></div>
+                <p class="summary-note">Giá đã bao gồm mọi chi phí.</p>
+                <a class="btn btn-accent w-100" asp-action="Checkout">Tiến hành thanh toán <span aria-hidden="true">→</span></a>
+                <a class="continue-link" asp-action="Index">← Tiếp tục chọn phim</a>
+            </aside>
+        </div>
+    }
+</section>

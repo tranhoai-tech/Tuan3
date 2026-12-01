@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Điện ảnh, theo cách của bạn";
+}
+
+<section class="home-hero">
+    <img class="home-hero-image" src="~/images/interstella.png" alt="Không gian vũ trụ trong Interstellar" />
+    <div class="home-hero-shade"></div>
+    <div class="container home-hero-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> CÂU CHUYỆN NỔI BẬT</span>
+        <p class="home-feature-label">CINEVAULT PRESENTS</p>
+        <h1>Đi xa hơn.<br /><span>Cảm nhận sâu hơn.</span></h1>
+        <p class="home-hero-description">Từ những chuyến phiêu lưu xuyên thiên hà đến chuyện tình khiến trái tim rung động — bộ phim tiếp theo của bạn đang chờ ở đây.</p>
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-accent btn-lg" asp-controller="Movies" asp-action="Index"><span aria-hidden="true">▶</span> Khám phá phim</a>
+            <a class="btn btn-outline-light btn-lg btn-glass" href="#home-discover">Về CineVault <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="home-hero-footnote"><span class="hero-rule"></span> MỘT THẾ GIỚI ĐIỆN ẢNH, DÀNH RIÊNG CHO BẠN</div>
+    </div>
+</section>
+
+<section class="container home-discover" id="home-discover">
+    <div class="section-heading">
+        <div><span class="eyebrow">YOUR NEXT MOVIE NIGHT</span><h2>Sẵn sàng cho một câu chuyện mới?</h2></div>
+        <a class="text-link" asp-controller="Movies" asp-action="Index">Xem toàn bộ phim <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-feature-row">
+        <div class="home-feature-card"><span class="feature-icon">◈</span><div><strong>Chọn câu chuyện</strong><p>Khám phá nhiều thể loại phim dành cho tâm trạng của bạn.</p></div></div>
+        <div class="home-feature-card"><span class="feature-icon">✦</span><div><strong>Thêm vào bộ sưu tập</strong><p>Chọn phim yêu thích và đặt mua chỉ với một thao tác.</p></div></div>
+        <div class="home-feature-card"><span class="feature-icon">▶</span><div><strong>Tận hưởng điện ảnh</strong><p>Chuẩn bị cho một buổi tối với những thước phim đáng nhớ.</p></div></div>
+    </div>
+</section>

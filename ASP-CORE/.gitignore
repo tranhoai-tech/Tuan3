@@ -1,0 +1,24 @@
+# ===== Build / publish (dung luong lon, khong can nop) =====
+bin/
+obj/
+publish/
+*.zip
+
+# ===== Bi mat: KHONG duoc dua len GitHub =====
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+secrets.json
+
+# ===== CSDL SQLite cu cua template (khong dung nua) =====
+*.db
+*.db-shm
+*.db-wal
+
+# ===== File he thong / IDE =====
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+*.user
+*.suo

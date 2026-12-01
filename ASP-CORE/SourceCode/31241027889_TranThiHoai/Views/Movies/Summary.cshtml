@@ -1,0 +1,9 @@
+@model _31241027889_TranThiHoai.Models.HoaDon
+
+@if (Model?.ChiTietHoaDons?.Any() == true)
+{
+    <a class="cart-summary" asp-controller="Movies" asp-action="Checkout" aria-label="Tiếp tục thanh toán: @Model.ChiTietHoaDons.Sum(item => item.SoLuong) phim">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-summary-copy"><strong>Giỏ hàng</strong><small>@Model.ChiTietHoaDons.Sum(item => item.SoLuong) phim · @Model.TongTien.ToString("N0") đ</small></span>
+    </a>
+}
